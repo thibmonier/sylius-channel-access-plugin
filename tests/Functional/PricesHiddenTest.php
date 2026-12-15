@@ -12,7 +12,7 @@ final class PricesHiddenTest extends WebTestCase
 {
     use FunctionalTestTrait;
 
-    private const BUY_BUTTON = 'add_to_cart_form';
+    private const string BUY_BUTTON = 'add_to_cart_form';
 
     protected function setUp(): void
     {

@@ -19,9 +19,9 @@ final class PriceHidingNormalizer implements NormalizerInterface, NormalizerAwar
 {
     use NormalizerAwareTrait;
 
-    private const ALREADY_CALLED = 'tmonier_channel_access_price_hiding_already_called';
+    private const string ALREADY_CALLED = 'tmonier_channel_access_price_hiding_already_called';
 
-    private const HIDDEN_KEYS = ['price', 'originalPrice', 'lowestPriceBeforeDiscount', 'appliedPromotions'];
+    private const array HIDDEN_KEYS = ['price', 'originalPrice', 'lowestPriceBeforeDiscount', 'appliedPromotions'];
 
     public function __construct(private readonly AccessModeResolverInterface $resolver)
     {
