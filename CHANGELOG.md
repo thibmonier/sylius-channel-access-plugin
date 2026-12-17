@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1 - 2026-12-17
+
+### Changed
+
+- The constants `ChannelAccessPermissions::SEE_PRICES` and `SEE_CATALOG` are now typed `string` (PHP 8.3 typed class
+  constants, the minimum PHP version already). Same values, so `is_granted()` calls are unaffected.
+- Internal modernisation with Rector, no behaviour change.
+
 ## 0.2.0 - 2026-10-16
 
 ### Added
