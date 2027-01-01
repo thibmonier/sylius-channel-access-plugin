@@ -6,6 +6,8 @@ namespace Tests\Tmonier\SyliusChannelAccessPlugin\Functional;
 
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Tests\Tmonier\SyliusChannelAccessPlugin\ChannelAccessTestTrait;
 
 trait FunctionalTestTrait
@@ -13,6 +15,8 @@ trait FunctionalTestTrait
     use ChannelAccessTestTrait;
 
     private KernelBrowser $client;
+
+    private ?Response $rawResponse = null;
 
     protected function setUp(): void
     {
@@ -39,19 +43,34 @@ trait FunctionalTestTrait
 
     private function get(string $url): string
     {
+        $this->rawResponse = null;
         $this->client->request('GET', $url);
 
         return (string) $this->client->getResponse()->getContent();
     }
 
+    /**
+     * The path reaches the kernel as sent, like `curl --path-as-is`: since Symfony 7.4.28 and 8.2.3, BrowserKit
+     * resolves the dot segments of the URL before the request (symfony/symfony#69683).
+     */
+    private function getRaw(string $path): void
+    {
+        $this->rawResponse = $this->client->getKernel()->handle(Request::create($path));
+    }
+
+    private function response(): Response
+    {
+        return $this->rawResponse ?? $this->client->getResponse();
+    }
+
     private function statusCode(): int
     {
-        return $this->client->getResponse()->getStatusCode();
+        return $this->response()->getStatusCode();
     }
 
     private function location(): string
     {
-        return (string) $this->client->getResponse()->headers->get('Location');
+        return (string) $this->response()->headers->get('Location');
     }
 
     private function assertRedirectedToLogin(string $message = ''): void
