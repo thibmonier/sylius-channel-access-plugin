@@ -31,7 +31,7 @@ final class ClosedChannelTest extends WebTestCase
     #[DataProvider('catalogueAndPrivatePaths')]
     public function testEveryPathOutsideTheAllowListIsRefused(string $path): void
     {
-        $this->get($path);
+        $this->getRaw($path);
 
         $this->assertRedirectedToLogin($path);
     }
